@@ -11,3 +11,4 @@ res.scatter <- res |>
 ggplot(data = res.scatter, mapping = aes(x=Week, y=ZOI_R, color=Treatment)) +
   geom_point() +
   geom_smooth(method="lm")
+

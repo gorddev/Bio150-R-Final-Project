@@ -108,8 +108,18 @@ res.select <- res |>
 ############# Save image #############################
 ######################################################
 
+res._image_write <- FALSE
+
+res.toggle_image_write = \() res._image_write <<- !res._image_write
+
 res.start_image <- function(graph_title) {
-  png(paste0("output/", graph_title, ".png"), width = 8, height = 6, units = "in", res = 400)
+  if (res._image_write) {
+    png(paste0("output/", graph_title, ".png"), width = 8, height = 6, units = "in", res = 400)
+  }
 }
 
-res.end_image <- \() dev.off()
+res.end_image <- \() {
+  if (res._image_write) {
+    dev.off()
+  }
+}

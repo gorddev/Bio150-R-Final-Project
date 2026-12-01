@@ -1,7 +1,7 @@
 source("Load_Data.R")
 
 this.r_names <- levels(res$Generation)
-this.c_names <- c("t", "P-Value", "Conf. 5%", "Conf. 95%")
+this.c_names <- c("Generation", "μ Mutant", "μ Wild-Type", "t", "P-Value", "Conf. 5%", "Conf. 95%")
 
 this.output <- data.frame(
   matrix(
@@ -27,6 +27,9 @@ purrr::walk(levels(res$Generation), \(x) {
   t <- t.test(r.mutant$ZOI_R, r.wild$ZOI_R)
 
 
+  this.output[x, "Generation"] <<- x
+  this.output[x, "μ Mutant"] <<- mean(r.mutant$ZOI_R)
+  this.output[x, "μ Wild-Type"] <<- mean(r.wild$ZOI_R)
   this.output[x, "t"] <<- t$statistic
   this.output[x, "P-Value"] <<- t$p.value
   this.output[x, "Conf. 5%"] <<- t$conf.int[1]
